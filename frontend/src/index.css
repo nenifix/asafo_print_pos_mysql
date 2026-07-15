@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f4f5f7;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-black text-white transition hover:bg-slate-800;
+  }
+  .badge {
+    @apply inline-flex rounded-full px-2.5 py-1 text-xs font-bold capitalize;
+  }
+  .label {
+    @apply mb-2 block text-xs font-black uppercase tracking-wider text-slate-500;
+  }
+  .field-label {
+    @apply mb-2 block text-xs font-black uppercase tracking-wider text-slate-400;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-yellow-500 focus:ring-4 focus:ring-yellow-100;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-3.5 py-3 text-white outline-none transition focus:border-yellow-400 focus:ring-4 focus:ring-yellow-400/10;
+  }
+  select.input-dark option {
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  aside,
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+  .lg\:pl-72 {
+    padding-left: 0 !important;
+  }
+  .receipt-page {
+    margin: 0 auto;
+    max-width: 760px;
+  }
+  .receipt-card {
+    border: 0;
+    box-shadow: none;
+  }
+  .print-thermal.receipt-page {
+    width: 72mm;
+    max-width: 72mm;
+    font-size: 10px;
+  }
+  .print-thermal .receipt-card {
+    width: 72mm;
+    max-width: 72mm;
+    padding: 3mm;
+  }
+  .print-thermal .receipt-row {
+    display: block;
+  }
+  .print-thermal .receipt-row > b {
+    display: block;
+    margin-top: 2px;
+  }
+  .print-a4.receipt-page {
+    width: 190mm;
+    max-width: 190mm;
+  }
+}
+
+@page {
+  size: auto;
+  margin: 8mm;
+}

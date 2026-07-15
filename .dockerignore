@@ -1,0 +1,11 @@
+__pycache__
+*.py[cod]
+*.db
+*.sqlite3
+venv
+.env
+.git
+.gitignore
+data
+staticfiles
+*.egg-info
