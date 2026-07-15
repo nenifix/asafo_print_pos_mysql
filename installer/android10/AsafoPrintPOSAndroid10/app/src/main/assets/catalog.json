@@ -1,0 +1,808 @@
+{
+    "materials": [
+        {
+            "id": 1,
+            "name": "A4 Bond Paper",
+            "category": "paper",
+            "price": 2,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 2,
+            "name": "A4 Art Paper",
+            "category": "paper",
+            "price": 3,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 3,
+            "name": "A4 Art Card",
+            "category": "paper",
+            "price": 3.5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 4,
+            "name": "A3 Bond Paper",
+            "category": "paper",
+            "price": 3,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 5,
+            "name": "A3 Art Paper",
+            "category": "paper",
+            "price": 4.5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 6,
+            "name": "A4 ZETA Sheet",
+            "category": "paper",
+            "price": 3,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 7,
+            "name": "A3 Art Card (300gsm)",
+            "category": "paper",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 8,
+            "name": "A3 Art Card (350gsm)",
+            "category": "paper",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 9,
+            "name": "None",
+            "category": "finish",
+            "price": 0,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 10,
+            "name": "Gloss",
+            "category": "finish",
+            "price": 0.6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 11,
+            "name": "Matte",
+            "category": "finish",
+            "price": 0.6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 12,
+            "name": "Soft touch",
+            "category": "finish",
+            "price": 3,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 13,
+            "name": "Leather",
+            "category": "finish",
+            "price": 5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 14,
+            "name": "Shattered Glass",
+            "category": "finish",
+            "price": 6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 15,
+            "name": "None",
+            "category": "foil",
+            "price": 0,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 16,
+            "name": "Gold",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 17,
+            "name": "Gold Premium",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 18,
+            "name": "Silver",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 19,
+            "name": "Wavy blue",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 20,
+            "name": "Wavy Red",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 21,
+            "name": "None",
+            "category": "foil_extra",
+            "price": 0,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 22,
+            "name": "Gold",
+            "category": "foil_extra",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 23,
+            "name": "Gold Premium",
+            "category": "foil_extra",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 24,
+            "name": "Silver",
+            "category": "foil_extra",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 25,
+            "name": "Wavy blue",
+            "category": "foil_extra",
+            "price": 3.5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 26,
+            "name": "Wavy Red",
+            "category": "foil_extra",
+            "price": 3.5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 27,
+            "name": "Sticker SAV",
+            "category": "large_format",
+            "price": 3.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 28,
+            "name": "Transparent SAV",
+            "category": "large_format",
+            "price": 5.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 29,
+            "name": "Flexy Banner",
+            "category": "large_format",
+            "price": 4,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 30,
+            "name": "Canvas",
+            "category": "large_format",
+            "price": 7,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 31,
+            "name": "Reflective SAV",
+            "category": "large_format",
+            "price": 8.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 32,
+            "name": "Photo Paper",
+            "category": "large_format",
+            "price": 7,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 33,
+            "name": "One-way Vision",
+            "category": "large_format",
+            "price": 8.2,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 34,
+            "name": "PVC",
+            "category": "large_format",
+            "price": 7.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 35,
+            "name": "12\"x30\" Banner Card",
+            "category": "paper",
+            "price": 10,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 36,
+            "name": "12\"x40\" Banner Card",
+            "category": "paper",
+            "price": 17,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 37,
+            "name": "A4 Bond Paper (2 sides)",
+            "category": "paper",
+            "price": 4,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 38,
+            "name": "A4 Art Paper (2 sides)",
+            "category": "paper",
+            "price": 6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 39,
+            "name": "A4 Art Card (2 sides)",
+            "category": "paper",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 40,
+            "name": "A3 Bond Paper (2 sides)",
+            "category": "paper",
+            "price": 6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 41,
+            "name": "A3 Art Paper (2 sides)",
+            "category": "paper",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 42,
+            "name": "A3 Art Card (300gsm, 2 sides)",
+            "category": "paper",
+            "price": 14,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 43,
+            "name": "A3 Art Card (350gsm, 2 sides)",
+            "category": "paper",
+            "price": 12,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 44,
+            "name": "12\"x30\" Banner Card (2 sides)",
+            "category": "paper",
+            "price": 15,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 45,
+            "name": "A4 bond (Ream)",
+            "category": "paper",
+            "price": 570,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 46,
+            "name": "A4 ZETA (Ream)",
+            "category": "paper",
+            "price": 920,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 47,
+            "name": "Gloss (2 sides)",
+            "category": "finish",
+            "price": 1.2,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 48,
+            "name": "Matte (2 sides)",
+            "category": "finish",
+            "price": 1.2,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 49,
+            "name": "Soft touch (2 sides)",
+            "category": "finish",
+            "price": 6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 50,
+            "name": "Leather (2 sides)",
+            "category": "finish",
+            "price": 10,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 51,
+            "name": "Shattered Glass (2 sides)",
+            "category": "finish",
+            "price": 12,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 52,
+            "name": "Sand Effect (2 sides)",
+            "category": "finish",
+            "price": 8,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 53,
+            "name": "Wavy Yellow",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 54,
+            "name": "Honeycomb",
+            "category": "foil",
+            "price": 11,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 55,
+            "name": "Gold (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 56,
+            "name": "Gold Premium (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 57,
+            "name": "Silver (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 58,
+            "name": "Wavy blue (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 59,
+            "name": "Wavy Red (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 60,
+            "name": "Wavy Yellow (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 61,
+            "name": "Honeycomb (2 sides)",
+            "category": "foil",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 62,
+            "name": "Wavy Yellow",
+            "category": "foil_extra",
+            "price": 3.5,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 63,
+            "name": "Honeycomb",
+            "category": "foil_extra",
+            "price": 3,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 64,
+            "name": "Gold (2 sides)",
+            "category": "foil_extra",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 65,
+            "name": "Gold Premium (2 sides)",
+            "category": "foil_extra",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 66,
+            "name": "Silver (2 sides)",
+            "category": "foil_extra",
+            "price": 22,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 67,
+            "name": "Wavy blue (2 sides)",
+            "category": "foil_extra",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 68,
+            "name": "Wavy Red (2 sides)",
+            "category": "foil_extra",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 69,
+            "name": "Wavy Yellow (2 sides)",
+            "category": "foil_extra",
+            "price": 7,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 70,
+            "name": "Honeycomb (2 sides)",
+            "category": "foil_extra",
+            "price": 6,
+            "unit": "per sheet",
+            "is_active": true
+        },
+        {
+            "id": 71,
+            "name": "One-way Mesh",
+            "category": "large_format",
+            "price": 5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 72,
+            "name": "Flag Mat",
+            "category": "large_format",
+            "price": 5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 73,
+            "name": "SAV Print & Cut",
+            "category": "large_format",
+            "price": 6,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 74,
+            "name": "SAV Print & Cut (Complex)",
+            "category": "large_format",
+            "price": 7.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 75,
+            "name": "Trans Print & Cut",
+            "category": "large_format",
+            "price": 7,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 76,
+            "name": "Trans Print & Cut (Complex)",
+            "category": "large_format",
+            "price": 8,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 77,
+            "name": "SAV Print only",
+            "category": "large_format",
+            "price": 2,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 78,
+            "name": "SAV Cut only",
+            "category": "large_format",
+            "price": 6,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 79,
+            "name": "Vinyl Cut only",
+            "category": "large_format",
+            "price": 5.5,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 80,
+            "name": "Pre-cut frost material",
+            "category": "large_format",
+            "price": 80,
+            "unit": "per sq ft",
+            "is_active": true
+        },
+        {
+            "id": 81,
+            "name": "A2",
+            "category": "dtf",
+            "price": 20,
+            "unit": "each",
+            "is_active": true
+        },
+        {
+            "id": 82,
+            "name": "A3",
+            "category": "dtf",
+            "price": 10,
+            "unit": "each",
+            "is_active": true
+        },
+        {
+            "id": 83,
+            "name": "A4",
+            "category": "dtf",
+            "price": 5,
+            "unit": "each",
+            "is_active": true
+        },
+        {
+            "id": 84,
+            "name": "Design",
+            "category": "service",
+            "price": 188,
+            "unit": "per job",
+            "is_active": true
+        },
+        {
+            "id": 85,
+            "name": "Consultation",
+            "category": "service",
+            "price": 1888.88,
+            "unit": "per job",
+            "is_active": true
+        },
+        {
+            "id": 86,
+            "name": "Installation",
+            "category": "service",
+            "price": 100,
+            "unit": "per job",
+            "is_active": true
+        },
+        {
+            "id": 87,
+            "name": "Sample Design Service",
+            "category": "service",
+            "price": 188,
+            "unit": "per job",
+            "is_active": true
+        },
+        {
+            "id": 88,
+            "name": "Typing",
+            "category": "service",
+            "price": 50,
+            "unit": "each",
+            "is_active": true
+        }
+    ],
+    "products": [
+        {
+            "id": 1,
+            "name": "T-Shirt",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 2,
+            "name": "Cups",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 3,
+            "name": "Mugs",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 4,
+            "name": "Flask",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 5,
+            "name": "Temperature Flask",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 6,
+            "name": "Key Holders",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 7,
+            "name": "Magic Mug",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 8,
+            "name": "White Mug",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 9,
+            "name": "Sublimation Temp Flask",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 10,
+            "name": "Temp Flask",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 11,
+            "name": "Pens",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 12,
+            "name": "Table Stand",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 13,
+            "name": "Picture Frames",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        },
+        {
+            "id": 14,
+            "name": "Fabrics",
+            "price": 18.8,
+            "stock_quantity": 0,
+            "is_active": true
+        }
+    ]
+}

@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Asafo Print POS</title>
+    <style>
+      :root {
+        --ink: #07101f;
+        --muted: #64748b;
+        --line: #dce3ec;
+        --paper: #f3f5f8;
+        --yellow: #ffc400;
+        --green: #079455;
+        --red: #c62828;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .login {
+        min-height: 100vh;
+        background: #070b12;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+      .login-card {
+        width: min(430px, 100%);
+        background: white;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 30px 80px #0008;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        background: var(--yellow);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+      }
+      .brand b {
+        font-size: 20px;
+      }
+      .brand small {
+        display: block;
+        color: #b18100;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      .login h1 {
+        margin: 30px 0 6px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      label {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #667085;
+        display: block;
+        margin: 15px 0 6px;
+      }
+      .field,
+      select {
+        width: 100%;
+        height: 46px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 10px;
+        padding: 0 12px;
+        color: var(--ink);
+      }
+      .primary,
+      .dark,
+      .outline,
+      .danger {
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-weight: 800;
+      }
+      .primary {
+        background: var(--yellow);
+        color: #070b12;
+      }
+      .dark {
+        background: #070b12;
+        color: white;
+      }
+      .outline {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+      }
+      .danger {
+        background: #fee;
+        color: var(--red);
+      }
+      .full {
+        width: 100%;
+        margin-top: 20px;
+      }
+      .error {
+        color: var(--red);
+        min-height: 20px;
+        margin-top: 10px;
+      }
+      .top {
+        height: 66px;
+        background: #070b12;
+        color: white;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .top .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+      }
+      .top .spacer {
+        flex: 1;
+      }
+      .user {
+        font-size: 12px;
+        text-align: right;
+      }
+      .nav {
+        display: flex;
+        gap: 7px;
+        padding: 10px;
+        overflow: auto;
+        background: white;
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 66px;
+        z-index: 19;
+      }
+      .nav button {
+        white-space: nowrap;
+        border: 0;
+        background: #eef1f5;
+        border-radius: 18px;
+        padding: 9px 14px;
+        font-weight: 700;
+      }
+      .nav button.active {
+        background: var(--yellow);
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 16px 16px 90px;
+      }
+      .page-title {
+        margin: 6px 0 3px;
+        font-size: 25px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        margin: 14px 0;
+        box-shadow: 0 2px 3px #07101f08;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .section-tabs {
+        display: flex;
+        gap: 7px;
+        overflow: auto;
+        margin: 14px 0;
+      }
+      .section-tabs button {
+        white-space: nowrap;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 9px;
+        padding: 10px;
+        font-weight: 700;
+      }
+      .section-tabs button.on {
+        background: #070b12;
+        color: #fff;
+      }
+      .sale-section {
+        display: none;
+      }
+      .sale-section.on {
+        display: block;
+      }
+      .row {
+        display: flex;
+        gap: 9px;
+        align-items: end;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .row .fit {
+        flex: 0 0 auto;
+      }
+      .cart-line {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 9px;
+        padding: 11px 0;
+        border-bottom: 1px solid #edf0f4;
+        align-items: center;
+      }
+      .money {
+        font-weight: 900;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        font-size: 22px;
+        font-weight: 900;
+        padding-top: 14px;
+      }
+      .notice {
+        background: #fff8db;
+        border: 1px solid #f4d765;
+        border-radius: 10px;
+        padding: 10px;
+        color: #725400;
+      }
+      .success {
+        background: #e7f8ef;
+        color: #087647;
+      }
+      .stat {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 15px;
+      }
+      .stat small {
+        color: var(--muted);
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        margin-top: 8px;
+      }
+      .order {
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .order:last-child {
+        border: 0;
+      }
+      .order-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 800;
+        border-radius: 12px;
+        background: #e8f6ee;
+        color: #087647;
+        padding: 4px 8px;
+      }
+      .material {
+        display: grid;
+        grid-template-columns: 1fr 95px auto;
+        gap: 8px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding: 9px 0;
+      }
+      .material input {
+        height: 39px;
+      }
+      .footer {
+        text-align: center;
+        color: #667085;
+        font-size: 12px;
+        padding: 28px 10px;
+      }
+      .receipt {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        z-index: 50;
+        overflow: auto;
+        padding: 24px;
+        display: none;
+      }
+      .receipt.show {
+        display: block;
+      }
+      .receipt-inner {
+        max-width: 420px;
+        margin: auto;
+        color: #000;
+      }
+      .receipt table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .receipt td {
+        padding: 6px 0;
+        border-bottom: 1px dashed #aaa;
+      }
+      .receipt-actions {
+        display: flex;
+        gap: 10px;
+        max-width: 420px;
+        margin: 20px auto;
+      }
+      @media (max-width: 700px) {
+        .grid,
+        .grid3 {
+          grid-template-columns: 1fr;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        .row > * {
+          flex: 1 1 130px;
+        }
+        .user .name {
+          display: none;
+        }
+        .material {
+          grid-template-columns: 1fr 85px;
+        }
+        .material button {
+          grid-column: 1/-1;
+        }
+      }
+      @media print {
+        body > *:not(.receipt) {
+          display: none !important;
+        }
+        .receipt {
+          display: block !important;
+          position: static;
+          padding: 0;
+        }
+        .receipt-actions {
+          display: none;
+        }
+      }
+      .sticky-submit {
+        position: sticky;
+        top: 116px;
+        z-index: 18;
+        margin: 12px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: #070b12;
+        color: #fff;
+        border: 1px solid #f1c300;
+        border-radius: 14px;
+        padding: 11px 13px;
+        box-shadow: 0 10px 24px #07101f33;
+      }
+      .sticky-submit small {
+        display: block;
+        color: #94a3b8;
+        font-weight: 800;
+      }
+      .sticky-submit strong {
+        display: block;
+        color: var(--yellow);
+        font-size: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="login" class="login">
+      <div class="login-card">
+        <div class="brand">
+          <div class="logo">AP</div>
+          <div><b>ASAFO POS</b><small>PRINT BUSINESS</small></div>
+        </div>
+        <h1>Welcome back</h1>
+        <p class="muted">Android 10 offline edition</p>
+        <label>Username</label
+        ><input
+          id="username"
+          class="field"
+          value="asafo_staff"
+          autocomplete="username"
+        /><label>Password</label
+        ><input
+          id="password"
+          class="field"
+          type="password"
+          value="AsafoStaff@2026"
+          autocomplete="current-password"
+        /><button class="primary full" onclick="login()">Sign in</button>
+        <div id="loginError" class="error"></div>
+      </div>
+    </section>
+    <section id="app" class="hidden">
+      <header class="top">
+        <div class="logo">AP</div>
+        <div>
+          <b>ASAFO POS</b
+          ><small style="display: block; color: #ffc400"
+            >OFFLINE • ANDROID</small
+          >
+        </div>
+        <div class="spacer"></div>
+        <div class="user">
+          <span class="name" id="displayName"></span><br /><span
+            id="role"
+          ></span>
+        </div>
+        <button class="outline" onclick="logout()">Exit</button>
+      </header>
+      <nav class="nav">
+        <button data-page="sale" class="active" onclick="showPage('sale',this)">
+          New sale</button
+        ><button data-page="orders" onclick="showPage('orders',this)">
+          Orders</button
+        ><button data-page="clients" onclick="showPage('clients',this)">
+          Clients</button
+        ><button
+          data-page="analytics"
+          class="manager"
+          onclick="showPage('analytics',this)"
+        >
+          Analytics</button
+        ><button
+          data-page="catalog"
+          class="manager"
+          onclick="showPage('catalog',this)"
+        >
+          Catalog & prices</button
+        ><button
+          data-page="cloud"
+          class="developer"
+          onclick="showPage('cloud',this)"
+        >
+          Cloud
+        </button>
+      </nav>
+      <main>
+        <section id="page-sale">
+          <h1 class="page-title">New sale</h1>
+          <p class="muted">Add from one section or combine any sections.</p>
+          <div class="sticky-submit">
+            <div><small>GRAND TOTAL</small><strong id="topGrand">GHS 0.00</strong></div>
+            <button class="primary" onclick="submitSale()">Submit sale</button>
+          </div>
+          <div class="card">
+            <div class="grid">
+              <div>
+                <label>Search/select client (optional)</label
+                ><select id="clientSelect">
+                  <option value="">Walk-in client — no details required</option>
+                </select>
+              </div>
+              <div>
+                <label>Quick client search</label>
+                <div class="row">
+                  <input
+                    id="clientSearch"
+                    class="field"
+                    placeholder="Name or phone"
+                  /><button class="outline fit" onclick="loadClients()">
+                    Search
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="section-tabs">
+            <button class="on" onclick="saleTab('digital',this)">
+              Digital Press</button
+            ><button onclick="saleTab('large',this)">Large Format</button
+            ><button onclick="saleTab('retail',this)">Retail Items</button
+            ><button onclick="saleTab('dtf',this)">DTF Printing</button
+            ><button onclick="saleTab('service',this)">
+              Optional Services
+            </button>
+          </div>
+          <div class="card">
+            <div id="sale-digital" class="sale-section on">
+              <h3>Digital Press</h3>
+              <div class="grid3">
+                <div>
+                  <label>Paper</label
+                  ><select id="digitalPaper"></select>
+                </div>
+                <div>
+                  <label>Finish (optional)</label
+                  ><select id="digitalFinish"></select>
+                </div>
+                <div>
+                  <label>Foil (optional)</label
+                  ><select id="digitalFoil"></select>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <label>Quantity</label
+                  ><input
+                    id="digitalQty"
+                    class="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                  />
+                </div>
+                <button class="dark fit" onclick="addDigital()">
+                  Add digital item
+                </button>
+              </div>
+            </div>
+            <div id="sale-large" class="sale-section">
+              <h3>Large Format</h3>
+              <div class="grid3">
+                <div>
+                  <label>Material</label
+                  ><select id="largeMaterial"></select>
+                </div>
+                <div>
+                  <label>Width</label
+                  ><input
+                    id="largeWidth"
+                    class="field"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                  />
+                </div>
+                <div>
+                  <label>Height</label
+                  ><input
+                    id="largeHeight"
+                    class="field"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                  />
+                </div>
+                <div>
+                  <label>Unit</label
+                  ><select id="largeUnit">
+                    <option value="ft" selected>Feet</option>
+                    <option value="in">Inches</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Quantity</label
+                  ><input
+                    id="largeQty"
+                    class="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                  />
+                </div>
+                <div>
+                  <label>Eyelets</label
+                  ><select id="largeEyelet">
+                    <option value="0">No</option>
+                    <option value="1">Yes (+GHS 1 each)</option>
+                  </select>
+                </div>
+              </div>
+              <button class="dark full" onclick="addLarge()">
+                Add large-format item
+              </button>
+            </div>
+            <div id="sale-retail" class="sale-section">
+              <h3>Retail Items</h3>
+              <div class="row">
+                <div>
+                  <label>Product</label
+                  ><select id="retailProduct"></select>
+                </div>
+                <div>
+                  <label>Quantity</label
+                  ><input
+                    id="retailQty"
+                    class="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                  />
+                </div>
+                <button class="dark fit" onclick="addSimple('retail')">
+                  Add product
+                </button>
+              </div>
+            </div>
+            <div id="sale-dtf" class="sale-section">
+              <h3>DTF Printing</h3>
+              <div class="row">
+                <div>
+                  <label>DTF size</label
+                  ><select id="dtfMaterial"></select>
+                </div>
+                <div>
+                  <label>Quantity</label
+                  ><input
+                    id="dtfQty"
+                    class="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                  />
+                </div>
+                <button class="dark fit" onclick="addSimple('dtf')">
+                  Add DTF
+                </button>
+              </div>
+            </div>
+            <div id="sale-service" class="sale-section">
+              <h3>Optional Services</h3>
+              <div class="row">
+                <div>
+                  <label>Service</label
+                  ><select id="serviceMaterial"></select>
+                </div>
+                <div>
+                  <label>Quantity</label
+                  ><input
+                    id="serviceQty"
+                    class="field"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                  />
+                </div>
+                <button class="dark fit" onclick="addSimple('service')">
+                  Add service
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Sale items</h3>
+            <div id="cart"><p class="muted">No item added yet.</p></div>
+            <div class="grid">
+              <div>
+                <label>Payment method</label
+                ><select id="paymentMethod">
+                  <option value="cash">Cash</option>
+                  <option value="mobile_money">Mobile Money</option>
+                  <option value="card">Card</option>
+                  <option value="bank">Bank transfer</option>
+                  <option value="credit">Credit</option>
+                </select>
+              </div>
+              <div>
+                <label>Discount (GHS)</label
+                ><input
+                  id="discount"
+                  class="field"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value="0"
+                  oninput="renderCart()"
+                />
+              </div>
+            </div>
+            <div class="total">
+              <span>Grand total</span><span id="grand">GHS 0.00</span>
+            </div>
+            <button class="primary full" onclick="submitSale()">
+              Submit sale
+            </button>
+            <div id="saleMessage" class="error"></div>
+          </div>
+        </section>
+        <section id="page-orders" class="hidden">
+          <h1 class="page-title">Past sales</h1>
+          <p class="muted">Saved locally in SQLite.</p>
+          <div id="ordersList" class="card"></div>
+        </section>
+        <section id="page-clients" class="hidden">
+          <h1 class="page-title">Clients</h1>
+          <div class="card">
+            <div class="grid">
+              <div>
+                <label>Name</label><input id="newClientName" class="field" />
+              </div>
+              <div>
+                <label>Phone</label><input id="newClientPhone" class="field" />
+              </div>
+              <div>
+                <label>Email</label
+                ><input id="newClientEmail" class="field" type="email" />
+              </div>
+              <div>
+                <label>Birthday</label
+                ><input id="newClientBirthday" class="field" type="date" />
+              </div>
+            </div>
+            <button class="dark full" onclick="createClient()">
+              Create client
+            </button>
+            <div id="clientMessage"></div>
+          </div>
+          <div id="clientList" class="card"></div>
+        </section>
+        <section id="page-analytics" class="hidden">
+          <h1 class="page-title">Business analytics</h1>
+          <div id="stats" class="grid3"></div>
+        </section>
+        <section id="page-catalog" class="hidden">
+          <h1 class="page-title">Catalog & pricing</h1>
+          <p class="notice">
+            Prices are editable here only by Developer or Admin. Submitted sales
+            keep their original prices.
+          </p>
+          <h2>Materials & services</h2>
+          <div id="materialList" class="card"></div>
+          <div class="card">
+            <h3>Create material</h3>
+            <div class="grid3">
+              <input
+                id="matName"
+                class="field"
+                placeholder="Material name"
+              /><select id="matCategory">
+                <option value="paper">Digital paper</option>
+                <option value="finish">Finish</option>
+                <option value="foil">Foil</option>
+                <option value="foil_extra">Foil extra</option>
+                <option value="large_format">Large format</option>
+                <option value="dtf">DTF</option>
+                <option value="service">Service</option></select
+              ><input
+                id="matPrice"
+                class="field"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Price"
+              />
+            </div>
+            <button class="dark full" onclick="createMaterial()">
+              Create material
+            </button>
+          </div>
+          <h2>Retail items</h2>
+          <div id="productList" class="card"></div>
+          <div class="card">
+            <h3>Create retail item</h3>
+            <div class="grid3">
+              <input
+                id="productName"
+                class="field"
+                placeholder="Product name"
+              /><input
+                id="productPrice"
+                class="field"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="Price"
+              /><input
+                id="productStock"
+                class="field"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Stock quantity"
+              />
+            </div>
+            <button class="dark full" onclick="createProduct()">
+              Create retail item
+            </button>
+          </div>
+        </section>
+        <section id="page-cloud" class="hidden">
+          <h1 class="page-title">Optional cloud sync</h1>
+          <div class="card">
+            <p>
+              The POS works completely offline. Enable this only for a client
+              subscribed to the NeniFix cloud service.
+            </p>
+            <label
+              ><input id="cloudEnabled" type="checkbox" /> Enable cloud
+              sync</label
+            ><label>Secure sync endpoint</label
+            ><input id="cloudEndpoint" class="field" /><button
+              class="dark full"
+              onclick="saveCloud()"
+            >
+              Save cloud settings</button
+            ><button class="outline full" onclick="syncNow()">
+              Sync queued records now
+            </button>
+            <div id="cloudMessage"></div>
+          </div>
+        </section>
+        <div class="footer">
+          Developed by <b>NeniFix</b> · nenifix.com · WhatsApp / Call 0537511886
+          or +233202564302
+        </div>
+      </main>
+    </section>
+    <section id="receipt" class="receipt">
+      <div class="receipt-inner">
+        <div style="text-align: center">
+          <h2>ASAFO PRINT</h2>
+          <b>Payment Receipt</b>
+        </div>
+        <hr />
+        <div id="receiptMeta"></div>
+        <table id="receiptLines"></table>
+        <div class="total">
+          <span>TOTAL</span><span id="receiptTotal"></span>
+        </div>
+        <p style="text-align: center">Thank you for your business.</p>
+      </div>
+      <div class="receipt-actions">
+        <button class="primary" onclick="printReceipt()">
+          Print / Save PDF</button
+        ><button class="outline" onclick="closeReceipt()">Close</button>
+      </div>
+    </section>
+    <script>
+      const N = window.AsafoNative;
+      let user = null,
+        catalog = {},
+        cartLines = [],
+        orderRows = [],
+        lastSale = null;
+      const money = (n) => "GHS " + Number(n || 0).toFixed(2);
+      const parse = (s) => {
+        try {
+          return JSON.parse(s);
+        } catch (e) {
+          return { ok: false, message: String(e) };
+        }
+      };
+      function login() {
+        const r = parse(N.login(username.value, password.value));
+        if (!r.ok) {
+          loginError.textContent = r.message;
+          return;
+        }
+        user = r.user;
+        loginError.textContent = "";
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        displayName.textContent = user.display_name;
+        role.textContent = user.role.toUpperCase();
+        document
+          .querySelectorAll(".manager")
+          .forEach((x) => x.classList.toggle("hidden", user.role === "staff"));
+        document
+          .querySelectorAll(".developer")
+          .forEach((x) =>
+            x.classList.toggle("hidden", user.role !== "developer"),
+          );
+        loadCatalog();
+        loadClients();
+      }
+      function logout() {
+        N.logout();
+        location.reload();
+      }
+      function opts(items, none = "None") {
+        return (
+          `<option value="">${none}</option>` +
+          (items || [])
+            .map(
+              (x) =>
+                `<option value="${x.id}" data-price="${x.price}">${esc(x.name)} — ${money(x.price)}</option>`,
+            )
+            .join("")
+        );
+      }
+      function loadCatalog() {
+        catalog = parse(N.catalog());
+        digitalPaper.innerHTML = opts(catalog.paper, "Select paper");
+        digitalFinish.innerHTML = opts(catalog.finish);
+        digitalFoil.innerHTML = opts(catalog.foil);
+        largeMaterial.innerHTML = opts(catalog.large_format, "Select material");
+        retailProduct.innerHTML = opts(catalog.products, "Select product");
+        dtfMaterial.innerHTML = opts(catalog.dtf, "Select DTF size");
+        serviceMaterial.innerHTML = opts(catalog.service, "Select service");
+      }
+      function selected(id, arr) {
+        const value = +document.getElementById(id).value;
+        return (arr || []).find((x) => +x.id === value);
+      }
+      function positive(id) {
+        const n = +document.getElementById(id).value;
+        if (!Number.isFinite(n) || n <= 0)
+          throw Error("Enter a valid value greater than zero.");
+        return n;
+      }
+      function addLine(line) {
+        cartLines.push(line);
+        renderCart();
+      }
+      function addDigital() {
+        try {
+          const p = selected("digitalPaper", catalog.paper);
+          if (!p) throw Error("Select a paper.");
+          const f = selected("digitalFinish", catalog.finish),
+            foil = selected("digitalFoil", catalog.foil),
+            q = positive("digitalQty"),
+            unit = +p.price + (f ? +f.price : 0) + (foil ? +foil.price : 0);
+          addLine({
+            section: "Digital Press",
+            name: [p.name, f ? f.name : null, foil ? foil.name : null]
+              .filter(Boolean)
+              .join(" + "),
+            quantity: q,
+            unit,
+            total: unit * q,
+          });
+        } catch (e) {
+          message(e.message);
+        }
+      }
+      function addLarge() {
+        try {
+          const m = selected("largeMaterial", catalog.large_format);
+          if (!m) throw Error("Select a large-format material.");
+          const w = positive("largeWidth"),
+            h = positive("largeHeight"),
+            q = positive("largeQty"),
+            unit = largeUnit.value,
+            area = unit === "in" ? (w / 12) * (h / 12) : w * h,
+            eye = largeEyelet.value === "1",
+            total = area * +m.price * q + (eye ? q : 0);
+          addLine({
+            section: "Large Format",
+            name: `${m.name} ${w}×${h} ${unit}${eye ? " + eyelets" : ""}`,
+            quantity: q,
+            unit: +m.price,
+            total,
+          });
+        } catch (e) {
+          message(e.message);
+        }
+      }
+      function addSimple(type) {
+        try {
+          const map = {
+              retail: [
+                "retailProduct",
+                "retailQty",
+                catalog.products,
+                "Retail Items",
+              ],
+              dtf: ["dtfMaterial", "dtfQty", catalog.dtf, "DTF Printing"],
+              service: [
+                "serviceMaterial",
+                "serviceQty",
+                catalog.service,
+                "Optional Services",
+              ],
+            },
+            x = map[type],
+            item = selected(x[0], x[2]);
+          if (!item) throw Error("Select an item.");
+          const q = positive(x[1]);
+          addLine({
+            section: x[3],
+            name: item.name,
+            quantity: q,
+            unit: +item.price,
+            total: +item.price * q,
+          });
+        } catch (e) {
+          message(e.message);
+        }
+      }
+      function message(t) {
+        saleMessage.textContent = t;
+        setTimeout(() => (saleMessage.textContent = ""), 3500);
+      }
+      function renderCart() {
+        const el = document.getElementById("cart");
+        if (!cartLines.length)
+          el.innerHTML = '<p class="muted">No item added yet.</p>';
+        else
+          el.innerHTML = cartLines
+            .map(
+              (x, i) =>
+                `<div class="cart-line"><div><b>${esc(x.name)}</b><small class="muted" style="display:block">${x.section} · ${x.quantity} × ${money(x.unit)}</small></div><span class="money">${money(x.total)}</span><button class="danger" onclick="cartLines.splice(${i},1);renderCart()">×</button></div>`,
+            )
+            .join("");
+        const subtotal = cartLines.reduce((s, x) => s + x.total, 0),
+          d = Math.max(0, Math.min(subtotal, +discount.value || 0));
+        grand.textContent = money(subtotal - d);
+        topGrand.textContent = money(subtotal - d);
+      }
+      function submitSale() {
+        const opt = clientSelect.selectedOptions[0],
+          payload = {
+            client_id: +clientSelect.value || 0,
+            client_name:
+              opt && clientSelect.value ? opt.textContent : "Walk-in client",
+            payment_method: paymentMethod.value,
+            payment_status:
+              paymentMethod.value === "credit" ? "credit" : "paid",
+            discount: +discount.value || 0,
+            lines: cartLines,
+          };
+        const r = parse(N.submitSale(JSON.stringify(payload)));
+        if (!r.ok) {
+          message(r.message);
+          return;
+        }
+        lastSale = r.sale;
+        cartLines = [];
+        discount.value = 0;
+        renderCart();
+        showReceipt(lastSale);
+        saleMessage.textContent = "Sale submitted and saved offline.";
+      }
+      function loadClients() {
+        const search = document.getElementById("clientSearch");
+        const rows = parse(N.searchClients(search ? search.value : ""));
+        if (!Array.isArray(rows)) return;
+        clientSelect.innerHTML =
+          '<option value="">Walk-in client — no details required</option>' +
+          rows
+            .map(
+              (x) =>
+                `<option value="${x.id}">${esc(x.name || "Unnamed")} ${x.phone ? "· " + esc(x.phone) : ""}</option>`,
+            )
+            .join("");
+        if (document.getElementById("clientList"))
+          clientList.innerHTML = rows.length
+            ? rows
+                .map(
+                  (x) =>
+                    `<div class="order"><b>${esc(x.name || "Unnamed")}</b><div class="muted">${esc(x.phone || "No phone")} ${x.email ? "· " + esc(x.email) : ""}</div></div>`,
+                )
+                .join("")
+            : '<p class="muted">No clients found.</p>';
+      }
+      function createClient() {
+        const payload = {
+          name: newClientName.value,
+          phone: newClientPhone.value,
+          email: newClientEmail.value,
+          birthday: newClientBirthday.value,
+        };
+        if (!payload.name && !payload.phone) {
+          clientMessage.textContent = "Enter at least a name or phone.";
+          return;
+        }
+        const r = parse(N.createClient(JSON.stringify(payload)));
+        clientMessage.textContent = r.ok ? "Client created." : r.message;
+        if (r.ok) {
+          newClientName.value =
+            newClientPhone.value =
+            newClientEmail.value =
+            newClientBirthday.value =
+              "";
+          loadClients();
+        }
+      }
+      function showPage(name, button) {
+        document
+          .querySelectorAll('main>section[id^="page-"]')
+          .forEach((x) => x.classList.add("hidden"));
+        document.getElementById("page-" + name).classList.remove("hidden");
+        document
+          .querySelectorAll(".nav button")
+          .forEach((x) => x.classList.remove("active"));
+        if (button) button.classList.add("active");
+        if (name === "orders") loadOrders();
+        if (name === "clients") loadClients();
+        if (name === "analytics") loadAnalytics();
+        if (name === "catalog") loadMaterials();
+        if (name === "cloud") loadCloud();
+      }
+      function saleTab(name, b) {
+        document
+          .querySelectorAll(".sale-section")
+          .forEach((x) => x.classList.remove("on"));
+        document.getElementById("sale-" + name).classList.add("on");
+        document
+          .querySelectorAll(".section-tabs button")
+          .forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+      }
+      function loadOrders() {
+        orderRows = parse(N.orders());
+        ordersList.innerHTML = orderRows.length
+          ? orderRows
+              .map(
+                (x, i) =>
+                  `<div class="order" onclick="showReceipt(orderRows[${i}])"><div class="order-head"><b>${esc(x.serial)}</b><span class="pill">${esc(x.payment_status)}</span></div><div>${esc(x.client_name || "Walk-in client")}</div><div class="order-head muted"><span>${esc(x.created_at)}</span><b>${money(x.total)}</b></div></div>`,
+              )
+              .join("")
+          : '<p class="muted">No sales yet.</p>';
+      }
+      function loadAnalytics() {
+        const a = parse(N.analytics());
+        stats.innerHTML = [
+          ["Today revenue", money(a.today_revenue)],
+          ["Today orders", a.today_orders],
+          ["Total revenue", money(a.revenue)],
+          ["Total orders", a.orders],
+          ["Average sale", money(a.average)],
+          ["Clients", a.clients],
+        ]
+          .map(
+            (x) =>
+              `<div class="stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`,
+          )
+          .join("");
+      }
+      function loadMaterials() {
+        const rows = parse(N.materials()),
+          products = parse(N.products());
+        materialList.innerHTML = rows
+          .map(
+            (x) =>
+              `<div class="material"><div><b>${esc(x.name)}</b><small class="muted" style="display:block">${esc(x.category)} · ${esc(x.unit || "each")}</small></div><input id="price-${x.id}" class="field" type="number" min="0" step="0.01" value="${x.price}"><div><button class="outline" onclick='updateMaterial(${JSON.stringify(JSON.stringify(x))})'>Save</button>${user.role === "developer" ? `<button class="danger" onclick="removeMaterial(${x.id})">Delete</button>` : ""}</div></div>`,
+          )
+          .join("");
+        productList.innerHTML = products
+          .map(
+            (x) =>
+              `<div class="material"><div><b>${esc(x.name)}</b><small class="muted" style="display:block">Stock: ${x.stock}</small></div><input id="product-price-${x.id}" class="field" type="number" min="0" step="0.01" value="${x.price}"><div><button class="outline" onclick='updateProduct(${JSON.stringify(JSON.stringify(x))})'>Save</button>${user.role === "developer" ? `<button class="danger" onclick="removeProduct(${x.id})">Delete</button>` : ""}</div></div>`,
+          )
+          .join("");
+      }
+      function updateMaterial(raw) {
+        const x = parse(raw);
+        x.price = +document.getElementById("price-" + x.id).value;
+        const r = parse(N.saveMaterial(JSON.stringify(x)));
+        alert(r.ok ? "Price updated." : r.message);
+        if (r.ok) loadCatalog();
+      }
+      function removeMaterial(id) {
+        if (!confirm("Delete this material?")) return;
+        const r = parse(N.deleteMaterial(id));
+        alert(r.ok ? "Material deleted." : r.message);
+        if (r.ok) {
+          loadCatalog();
+          loadMaterials();
+        }
+      }
+      function createMaterial() {
+        const x = {
+          name: matName.value,
+          category: matCategory.value,
+          price: +matPrice.value || 0,
+          unit: "each",
+        };
+        if (!x.name) return alert("Enter a material name.");
+        const r = parse(N.saveMaterial(JSON.stringify(x)));
+        alert(r.ok ? "Material created." : r.message);
+        if (r.ok) {
+          matName.value = matPrice.value = "";
+          loadCatalog();
+          loadMaterials();
+        }
+      }
+      function updateProduct(raw) {
+        const x = parse(raw);
+        x.price = +document.getElementById("product-price-" + x.id).value;
+        const r = parse(N.saveProduct(JSON.stringify(x)));
+        alert(r.ok ? "Retail price updated." : r.message);
+        if (r.ok) loadCatalog();
+      }
+      function removeProduct(id) {
+        if (!confirm("Delete this retail item?")) return;
+        const r = parse(N.deleteProduct(id));
+        alert(r.ok ? "Retail item deleted." : r.message);
+        if (r.ok) {
+          loadCatalog();
+          loadMaterials();
+        }
+      }
+      function createProduct() {
+        const x = {
+          name: productName.value,
+          price: +productPrice.value || 0,
+          stock: +productStock.value || 0,
+        };
+        if (!x.name) return alert("Enter a product name.");
+        const r = parse(N.saveProduct(JSON.stringify(x)));
+        alert(r.ok ? "Retail item created." : r.message);
+        if (r.ok) {
+          productName.value = productPrice.value = productStock.value = "";
+          loadCatalog();
+          loadMaterials();
+        }
+      }
+      function loadCloud() {
+        const x = parse(N.cloudSettings());
+        cloudEnabled.checked = !!x.enabled;
+        cloudEndpoint.value = x.endpoint || "";
+      }
+      function saveCloud() {
+        const r = parse(
+          N.saveCloudSettings(cloudEnabled.checked, cloudEndpoint.value),
+        );
+        cloudMessage.textContent = r.ok ? "Cloud settings saved." : r.message;
+      }
+      function syncNow() {
+        cloudMessage.textContent = "Connecting…";
+        setTimeout(() => {
+          const r = parse(N.syncNow());
+          cloudMessage.textContent = r.message || "Done.";
+        }, 50);
+      }
+      function showReceipt(s) {
+        if (typeof s === "string") s = parse(s);
+        lastSale = s;
+        const lines =
+          typeof s.lines_json === "string"
+            ? parse(s.lines_json)
+            : s.lines || [];
+        receiptMeta.innerHTML = `<p><b>${esc(s.serial)}</b><br>${esc(s.created_at)}<br>Client: ${esc(s.client_name || "Walk-in client")}<br>Payment: ${esc(s.payment_method)}</p>`;
+        receiptLines.innerHTML = lines
+          .map(
+            (x) =>
+              `<tr><td>${esc(x.name)}<br><small>${x.quantity} × ${money(x.unit)}</small></td><td style="text-align:right">${money(x.total)}</td></tr>`,
+          )
+          .join("");
+        receiptTotal.textContent = money(s.total);
+        receipt.classList.add("show");
+      }
+      function closeReceipt() {
+        receipt.classList.remove("show");
+      }
+      function printReceipt() {
+        N.printReceipt();
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+    </script>
+  </body>
+</html>
